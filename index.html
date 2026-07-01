@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BMI 측정기</title>
+
+<style>
+
+body{
+    background-color:yellow;
+    text-align:center;
+    border:5px solid blue;
+    margin:20px;
+    font-family:맑은 고딕;
+}
+
+h1{
+    color:navy;
+    font-size:50px;
+}
+
+table{
+    margin:auto;
+    background:white;
+    border:3px solid orange;
+    border-radius:10px;
+    padding:20px;
+}
+
+td{
+    font-size:22px;
+    padding:10px;
+}
+
+input{
+    font-size:20px;
+    width:120px;
+    text-align:center;
+}
+
+button{
+    background-color:navy;
+    color:white;
+    font-size:22px;
+    width:180px;
+    height:50px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background-color:royalblue;
+}
+
+#result{
+    font-size:24px;
+    color:red;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+#name{
+    font-size:45px;
+    color:green;
+    margin-top:50px;
+}
+
+</style>
+
+<script>
+
+function bmi(){
+
+var h=document.getElementById("height").value/100;
+var w=document.getElementById("weight").value;
+
+var b=w/(h*h);
+
+var msg="";
+
+if(b<18.5){
+msg="저체중입니다.<br>균형 잡힌 식사를 하고 근력운동을 병행하세요. 건강 상태가 걱정되면 의사와 상담하세요.";
+}
+else if(b<23){
+msg="정상 체중입니다.<br>현재 생활습관을 유지하고 규칙적인 운동을 계속하세요.";
+}
+else if(b<25){
+msg="과체중입니다.<br>식사량을 조절하고 주 3~5회 운동을 시작하는 것이 좋습니다.";
+}
+else if(b<30){
+msg="비만입니다.<br>체중 감량이 필요합니다. 의사와 상담하여 식단과 운동 계획을 세우는 것이 좋습니다.";
+}
+else{
+msg="고도비만입니다.<br>반드시 전문의와 상담하여 건강검진과 체중 관리 계획을 세우시기 바랍니다.";
+}
+
+document.getElementById("result").innerHTML=
+"BMI = "+b.toFixed(1)+"<br><br>"+msg;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>BMI 측정기</h1>
+
+<table>
+
+<tr>
+<td>키(cm)</td>
+<td><input type="number" id="height"></td>
+</tr>
+
+<tr>
+<td>몸무게(kg)</td>
+<td><input type="number" id="weight"></td>
+</tr>
+
+<tr>
+<td colspan="2" align="center">
+<button onclick="bmi()">BMI 계산하기</button>
+</td>
+</tr>
+
+</table>
+
+<div id="result"></div>
+
+<div id="name">
+푸른하늘
+</div>
+
+</body>
+</html>
